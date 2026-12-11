@@ -1,4 +1,3 @@
-
 from django.urls import path
 from . import views
 
@@ -13,6 +12,12 @@ urlpatterns = [
         "bookmakers/",
         views.BookmakerListView.as_view(),
         name="bookmaker-list"
+    ),
+
+    path(
+        "bookmakers/manage/",
+        views.BookmakerListCreateView.as_view(),
+        name="bookmaker-list-create"
     ),
 
     path(
@@ -37,6 +42,18 @@ urlpatterns = [
         "matches/<int:match_id>/",
         views.MatchDetailView.as_view(),
         name="match-detail"
+    ),
+
+    path(
+        "matches/<int:match_id>/update/",
+        views.MatchUpdateView.as_view(),
+        name="match-update"
+    ),
+
+    path(
+        "matches/<int:match_id>/delete/",
+        views.MatchDeleteView.as_view(),
+        name="match-delete"
     ),
 
     path(

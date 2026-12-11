@@ -1,7 +1,8 @@
 
 from rest_framework.views import APIView
 from rest_framework.response import Response
-from rest_framework.generics import CreateAPIView, ListAPIView, RetrieveAPIView
+from rest_framework.generics import CreateAPIView, ListAPIView, RetrieveAPIView, UpdateAPIView, DestroyAPIView, ListCreateAPIView
+from rest_framework.permissions import IsAdminUser, AllowAny
 
 from django.shortcuts import get_object_or_404
 
@@ -16,6 +17,8 @@ from .serializers import (
 
 
 class MatchListView(APIView):
+
+    permission_classes = [AllowAny, ]
 
     def get(self, request):
         matches = Match.objects.all()
@@ -45,17 +48,33 @@ class MatchListView(APIView):
 
 class MatchDetailView(RetrieveAPIView):
 
-    # def get(self, request, match_id):
-    #     match = get_object_or_404(Match, id=match_id)
-
-    #     serializer = MatchSerializer(match)
-
-    #     return Response(serializer.data)
-
     queryset = Match.objects.all()
     serializer_class = MatchSerializer
     lookup_field = "id"
     lookup_url_kwarg = "match_id"
+
+    permission_classes = [AllowAny, ]
+
+
+class MatchUpdateView(UpdateAPIView):
+
+    queryset = Match.objects.all()
+
+    serializer_class = MatchSerializer
+
+    lookup_field = "id"
+    lookup_url_kwarg = "match_id"
+
+    permission_classes = [IsAdminUser, ]
+
+class MatchDeleteView(DestroyAPIView):
+    
+    queryset = Match.objects.all()
+    serializer_class = MatchSerializer
+    lookup_field = "id"
+    lookup_url_kwarg = "match_id"
+
+    permission_classes = [IsAdminUser, ]
 
 
 class MatchCreateView(CreateAPIView):
@@ -63,40 +82,35 @@ class MatchCreateView(CreateAPIView):
     queryset = Match.objects.all()
     serializer_class = MatchSerializer
 
+    permission_classes = [IsAdminUser, ]
+
 
 class BookmakerListView(ListAPIView):
 
-    # def get(self, request):
-    #     bookmakers = Bookmaker.objects.all()
-
-    #     serializer = BookmakerSerializer(
-    #         bookmakers,
-    #         many=True
-    #     )
-
-    #     return Response(serializer.data)
 
     queryset = Bookmaker.objects.all()
     serializer_class = BookmakerSerializer
 
+    permission_classes = [AllowAny, ]
+
+class BookmakerListCreateView(ListCreateAPIView):
+
+    queryset = Bookmaker.objects.all()
+    serializer_class = BookmakerSerializer
+
+    permission_classes = [IsAdminUser, ]
 
 class CurrentOddsListView(ListAPIView):
-
-    # def get(self, request):
-    #     odds = CurrentOdds.objects.all()
-
-    #     serializer = CurrentOddsSerializer(
-    #         odds,
-    #         many=True
-    #     )
-
-    #     return Response(serializer.data)
 
     queryset = CurrentOdds.objects.all()
     serializer_class = CurrentOddsSerializer
 
+    permission_classes = [AllowAny, ]
+
 
 class MatchOddsView(APIView):
+
+    permission_classes = [AllowAny, ]
 
     def get(self, request, match_id):
         match = get_object_or_404(Match, id=match_id)
@@ -115,15 +129,6 @@ class MatchOddsView(APIView):
 
 class OddsHistoryListView(ListAPIView):
 
-    # def get(self, request):
-    #     history = OddsHistory.objects.all()
-
-    #     serializer = OddsHistorySerializer(
-    #         history,
-    #         many=True
-    #     )
-
-    #     return Response(serializer.data)
-    
     queryset = OddsHistory.objects.all()
     serializer_class = OddsHistorySerializer
+    permission_classes = [AllowAny, ]
